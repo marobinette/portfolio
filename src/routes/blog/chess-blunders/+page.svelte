@@ -5,7 +5,6 @@
     katex.renderToString(tex, { displayMode: display, throwOnError: false });
 
   // Display equations
-  const eqWin = r(String.raw`W(c) = \frac{1}{1 + e^{-0.00368\,c}}`, true);
   // Model, one row per line: [math, what it means]
   const modelRows = [
     [String.raw`\alpha \sim \mathrm{Normal}(-3,\ 1)`, 'log hazard of a blunder, typical opening'],
@@ -98,17 +97,13 @@
       evaluation before and after the move.
     </p>
     <p>
-      We score blunders using the exact calculation that
-      <a href="https://github.com/lichess-org/lila/blob/cf9e10df24b767b3bc5ee3d88c45437ac722025d/modules/analyse/src/main/WinPercent.scala#L27">Lichess uses</a>.
-      An engine evaluation of <em>c</em> centipawns (capped at ±1000) is
-      converted to a win probability
-    </p>
-    <div class="eq-block">{@html eqWin}</div>
-    <p>
-      and a move is a blunder if it lowers the player's win probability by at
-      least 15 percentage points. Lichess states this threshold as 0.3, but on a
-      [−1, 1] "winning chances" scale equal to 2<em>W</em> − 1, so 0.3 there is 15
-      percentage points of win probability, not 30.
+      To decide whether a move is a blunder, we compare the engine's evaluation
+      before and after it. Using
+      <a href="https://github.com/lichess-org/lila/blob/cf9e10df24b767b3bc5ee3d88c45437ac722025d/modules/analyse/src/main/WinPercent.scala#L27">Lichess's formula</a>,
+      each evaluation becomes the player's chance of winning, and a move is a
+      blunder if it lowers that chance by 15 percentage points or more, for
+      example from 50% to 35%. In an even position, that's roughly giving away
+      a pawn and a half for nothing.
     </p>
     <p>
       Since our question is about the opening, we follow each game from move 2
