@@ -1,1 +1,1 @@
-export { default as component } from "../../../../src/routes/blog/jaccard-similarity/+page.svelte";
+export { default as component } from "../../../../src/routes/blog/chess-blunders/+page.svelte";

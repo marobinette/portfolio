@@ -4,6 +4,13 @@
   // and using mdsvex (svelte markdown processor) to render them.
   const posts = [
     {
+      slug: 'chess-blunders',
+      title: 'Choose Your Chess Opening Wisely: A Bayesian Model',
+      date: 'December 2026',
+      description: 'Using 20,000 Lichess blitz games and a Bayesian hazard model to ask how soon a player blunders in a given opening, at a given rating, with a given color.',
+      tags: ['Bayesian', 'Chess'],
+    },
+    {
       slug: 'jaccard-similarity',
       title: 'Jaccard Similarity - A Simple Example',
       date: 'July 2026',
