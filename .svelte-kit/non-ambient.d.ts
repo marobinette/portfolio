@@ -41,6 +41,6 @@ declare module "$app/types" {
 		};
 		Pathname(): "/" | "/blog" | "/blog/chess-blunders" | "/blog/jaccard-similarity" | "/blog/master-equations" | "/research";
 		ResolvedPathname(): `${"" | `/${string}`}${ReturnType<AppTypes['Pathname']>}`;
-		Asset(): "/blog/chess-blunders/bottom10_openings.png" | "/blog/chess-blunders/checks.png" | "/blog/chess-blunders/color_effects.png" | "/blog/chess-blunders/eda.png" | "/blog/chess-blunders/top10_openings.png" | "/blog/chess-blunders/typical_curves.png" | "/vcsi-logo.png" | string & {};
+		Asset(): "/blog/chess-blunders/bottom10_openings.png" | "/blog/chess-blunders/bottom9_curves.png" | "/blog/chess-blunders/checks.png" | "/blog/chess-blunders/color_effects.png" | "/blog/chess-blunders/eda.png" | "/blog/chess-blunders/top10_openings.png" | "/blog/chess-blunders/top9_curves.png" | "/blog/chess-blunders/typical_curves.png" | "/vcsi-logo.png" | string & {};
 	}
 }

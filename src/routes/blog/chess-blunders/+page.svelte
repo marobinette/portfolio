@@ -113,9 +113,8 @@
     <p>
       Since our question is about the opening, we follow each game from move 2
       to each player's 12th move, by which point both sides have usually
-      finished developing, and stop at the first blunder by either player. That
-      blunder counts; later moves don't. Once someone has blundered, the
-      position turns sharp and further blunders by either player become much
+      finished developing. If a player blunders before move 12, we stop there.
+      Once someone has blundered, the position turns sharp and further blunders by either player become much
       more likely, so stopping there keeps the moves we count independent. We
       also only count moves played while the game is still in the balance
       (engine evaluation within ±3 pawns), since in decided positions even a bad
@@ -229,7 +228,7 @@
 
   <!-- 5. Openings -->
   <section>
-    <h2>The most blunder-prone openings</h2>
+    <h2>Opening choice matters</h2>
     <p>
       Opening choice matters too. In the riskiest openings, the per-move blunder risk is
       about twice that of a typical opening; in the safest, it is about a third lower.
@@ -373,7 +372,7 @@
 
   <!-- 8. Discussion -->
   <section>
-    <h2>So, does your opening matter?</h2>
+    <h2>So, what matters most?</h2>
     <p>
       Rating matters most. In a typical opening, a 1000-rated player has better
       than even odds of blundering by move 12, while a 2000-rated player has
