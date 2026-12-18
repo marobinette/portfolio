@@ -27,22 +27,18 @@ export {};
 
 declare module "$app/types" {
 	export interface AppTypes {
-		RouteId(): "/" | "/api" | "/api/papers" | "/api/papers/[id]" | "/blog" | "/blog/jaccard-similarity" | "/blog/master-equations" | "/papers" | "/research";
+		RouteId(): "/" | "/blog" | "/blog/jaccard-similarity" | "/blog/master-equations" | "/research";
 		RouteParams(): {
-			"/api/papers/[id]": { id: string }
+			
 		};
 		LayoutParams(): {
-			"/": { id?: string };
-			"/api": { id?: string };
-			"/api/papers": { id?: string };
-			"/api/papers/[id]": { id: string };
+			"/": Record<string, never>;
 			"/blog": Record<string, never>;
 			"/blog/jaccard-similarity": Record<string, never>;
 			"/blog/master-equations": Record<string, never>;
-			"/papers": Record<string, never>;
 			"/research": Record<string, never>
 		};
-		Pathname(): "/" | "/api/papers" | `/api/papers/${string}` & {} | "/blog" | "/blog/jaccard-similarity" | "/blog/master-equations" | "/papers" | "/research";
+		Pathname(): "/" | "/blog" | "/blog/jaccard-similarity" | "/blog/master-equations" | "/research";
 		ResolvedPathname(): `${"" | `/${string}`}${ReturnType<AppTypes['Pathname']>}`;
 		Asset(): "/vcsi-logo.png" | string & {};
 	}
