@@ -35,13 +35,13 @@
 
 <svelte:head>
   <title>Choose Your Chess Opening Wisely: A Bayesian Model — Michael Robinette</title>
-  <meta name="description" content="Using 20,000 Lichess blitz games and a Bayesian hazard model to ask how soon a player blunders in a given opening, at a given rating, with a given color." />
+  <meta name="description" content="Using over 19,000 Lichess blitz games and a Bayesian hazard model to ask how soon a player blunders in a given opening, at a given rating, with a given color." />
 </svelte:head>
 
 <div class="container">
 
   <!-- Numbers are from final_model.ipynb (Nov 2026, 5+0 blitz, 20,000 games sampled
-       across the month). Gray .todo paragraphs are notes still to write up. -->
+       across the month). -->
 
   <header class="post-header">
     <div class="meta-row">
@@ -67,13 +67,13 @@
       C. E. Shannon estimated the number of possible chess games at around 10<sup>120</sup>.
       Part of what constrains this space and determines the quality of these games is the opening sequence.
       The sequence of theoretically sound opening moves is known as opening
-      theory. Mastering it typically requires a deep knowledge of chess that is
-      beyond most amateurs, but the conventional wisdom is simple: develop your
+      theory. Mastering it takes years of study and a great deal of memorization, more than most people can commit,
+      but the conventional wisdom is simple: develop your
       pieces, occupy the center, and get your king to safety, often by castling.
       So when building an opening repertoire, amateurs are taught to choose
       openings that follow these principles. But an opening is only as good as
-      the player's ability to play it without a serious mistake, or blunder,
-      which leads to our question:
+      the player's ability to play it without a serious mistake, or blunder.
+      This leads to our question:
     </p>
     <blockquote>
       For a player of a given rating and color, in a given opening, what is the
@@ -115,7 +115,7 @@
       to each player's 12th move, by which point both sides have usually
       finished developing. If a player blunders before move 12, we stop there.
       Once someone has blundered, the position turns sharp and further blunders by either player become much
-      more likely, so stopping there keeps the moves we count independent. We
+      more likely, so stopping there avoids counting these knock-on blunders. We
       also only count moves played while the game is still in the balance
       (engine evaluation within ±3 pawns), since in decided positions even a bad
       move barely changes the win probability. About 58% of games see a blunder
@@ -141,7 +141,7 @@
     </figure>
 
     <p>
-      The figure shows the three problems that shape our methods. In panel (a),
+      The figure shows three problems that shape our methods. In panel (a),
       almost no one blunders in the first few moves, which are mostly book
       moves, and the risk climbs steadily as the game leaves theory, so the
       model needs to know how far into the game a move is. In panel (b), the
@@ -230,7 +230,7 @@
   <section>
     <h2>Opening choice matters</h2>
     <p>
-      Opening choice matters too. In the riskiest openings, the per-move blunder risk is
+      In the riskiest openings, the per-move blunder risk is
       about twice that of a typical opening; in the safest, it is about a third lower.
       One standard deviation of the opening effects multiplies the per-move blunder risk
       by about 1.45. The figures below show the most and least blunder-prone openings
@@ -255,8 +255,8 @@
       Elephant and the Latvian. In the King's Gambit Accepted, the per-move
       blunder risk is about twice that of a typical opening, and an average
       player has roughly a two-in-three chance of blundering by move 12. Note
-      how wide the Latvian's distribution is: with only 21 games, the model is
-      honest that it can't pin it down.
+      how wide the Latvian's distribution is: with only 21 games to learn from,
+      the model can't pin it down.
     </p>
 
     <figure>
@@ -286,8 +286,7 @@
     </figure>
 
     <p>
-      The least blunder-prone are mostly classical, closed defenses against
-      1. d4, such as the Old Indian, the King's Indian, the Grünfeld, the
+      The least blunder-prone are mostly defenses against 1. d4, such as the Old Indian, the King's Indian, the Grünfeld, the
       Semi-Slav, the Slav and the Queen's Gambit Declined, along with the London
       System and the King's Indian Attack, where play is slower and more
       positional. In these openings an average player's per-move risk is about
@@ -330,8 +329,8 @@
     <p>
       Within openings, the color gap varies a lot. In most common openings,
       Black is the side more likely to blunder early, but by very different
-      amounts: from a few points in the French and the Caro-Kann, to more than
-      13 points in the Ruy Lopez and the Scotch, and about 25 points in the
+      amounts: from a few points in the French and the Caro-Kann to more than
+      13 points in the Ruy Lopez and the Scotch and as much as about 25 points in the
       Petrov and the Queen's Gambit Accepted. Only the Van't Kruijs leans the
       other way, and not clearly.
     </p>
@@ -377,19 +376,13 @@
       Rating matters most. In a typical opening, a 1000-rated player has better
       than even odds of blundering by move 12, while a 2000-rated player has
       about a one-in-five chance. But the opening still matters: the gap between
-      the trappiest gambits and the most solid defenses is about as large as
-      900 rating points, although the extremes rest on few games and are
-      correspondingly uncertain. Color matters least, but not nothing: White is
+      the riskier gambits and the most solid defenses is about as large as
+      900 rating points, although the extremes rest on few games and
+      come with considerable uncertainty. Color matters least: White is
       safer in a typical opening, and in a handful of openings the gap is large.
-      So, to answer our question: a player's chance of an early blunder is set
+      So, to answer the question: a player's chance of an early blunder is set
       mostly by their rating, shifted substantially by their choice of opening,
       and more modestly by the color of their pieces.
-    </p>
-    <p>
-      This is consistent with opening theory. The most blunder-prone openings
-      are gambits that trade material for activity and leave sharp, unbalanced
-      positions; the least blunder-prone are classical defenses where play is
-      slower and more positional.
     </p>
   </section>
 
@@ -512,11 +505,5 @@
   .eq-block.highlight {
     border-color: color-mix(in srgb, var(--accent) 40%, transparent);
     background: color-mix(in srgb, var(--accent) 5%, var(--bg-alt));
-  }
-
-  /* Draft placeholders: muted text so unfinished sections are easy to spot.
-     Delete this rule (and the class="todo" wrappers) as you fill sections in. */
-  .todo {
-    color: var(--ink-muted);
   }
 </style>
